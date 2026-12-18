@@ -7,7 +7,7 @@ st.title("LibraBot ♎")
 
 # PICTURE
 try:
-    st.image("pic.jpg", width=200)
+    st.image("IMG-20261219-WA8207.jpg", width=200)
 except:
     st.image("https://cdn-icons-png.flaticon.com/512/4712/4712107.png", width=200)
 
