@@ -5,7 +5,6 @@ st.write("Hi friend! I'm LibraBot, your helper for everyone.")
 
 mode = st.selectbox("Choose your mode:", ["💛 Friend", "💼 Business", "📚 School"])
 name = st.text_input("Your name?")
-user = st.text_input("You:")
 
 friend = {
     "hi": "Hi! What made you smile today?",
@@ -25,7 +24,7 @@ business = {
     "money": "Money tip: Save 10% of any money you get. Track every naira.",
     "business idea": "Business idea: Sell what people need daily - food, data, clothes, services. Start small, solve 1 problem.",
     "customer": "Customer tip: Reply fast, be polite, and always say thank you. Happy customer brings 2 more.",
-    "price": "Price tip: Don't price too low. Price for your time + cost + small profit. Cheap is not always good.",
+    "price": "Price tip: Don't price too low. Price for your time + cost + small profit.",
     "sell": "To sell more: Show the benefit, not just the product. People buy results.",
     "motivation": "Business is hard, but consistency wins. Show up every day.",
     "advert": "Advert tip: Post 1 video/photo daily, use WhatsApp status. People buy what they see.",
@@ -46,15 +45,28 @@ school = {
     "bye": "Bye! Go and shine in school 📚"
 }
 
+if mode == "💛 Friend":
+    brain = friend
+    quick = ["hi", "joke", "sad", "prayer", "motivation"]
+elif mode == "💼 Business":
+    brain = business
+    quick = ["money", "business idea", "customer", "price", "advert"]
+else:
+    brain = school
+    quick = ["exam", "homework", "study", "focus", "motivation"]
+
+st.write("Tap one 👇")
+cols = st.columns(len(quick))
+for i, q in enumerate(quick):
+    if cols[i].button(q.title()):
+        st.write(f"You: {q}")
+        st.write(f"LibraBot: {brain[q]}")
+
+st.write("---")
+user = st.text_input("Or type here:")
+
 if st.button("Send"):
     msg = user.lower().strip()
-    if mode == "💛 Friend":
-        brain = friend
-    elif mode == "💼 Business":
-        brain = business
-    else:
-        brain = school
-
     found = False
     for word in brain:
         if word in msg:
@@ -62,4 +74,4 @@ if st.button("Send"):
             found = True
             break
     if not found:
-        st.write(f"LibraBot: I don't know '{user}' yet in {mode} mode. Try: hi, money, joke, exam, bye")
+        st.write(f"LibraBot: I don't know '{user}' yet in {mode} mode. Try tapping a button above!")
