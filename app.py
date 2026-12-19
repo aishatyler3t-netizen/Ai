@@ -7,11 +7,15 @@ st.title("LibraBot ♎")
 
 # PICTURE
 try:
-    st.image("IMG-20261219-WA8207.jpg", width=200)
+    st.image("pic.jpg", width=200)
 except:
     st.image("https://cdn-icons-png.flaticon.com/512/4712/4712107.png", width=200)
 
 st.write("Hi friend! I'm LibraBot, your helper for everyone.")
+
+# STEP 1: MEMORY - Remember chat
+if "history" not in st.session_state:
+    st.session_state.history = []
 
 def speak(text):
     try:
@@ -74,48 +78,4 @@ school = {
     "exam": "Exam tip: Sleep is better than cramming. Your brain remembers when rested!",
     "homework": "Do the hardest subject first when your energy is high!",
     "study": "Study tip: 25 minutes focus + 5 minutes break = smart brain!",
-    "school": "School tip: Ask questions in class. No question is stupid.",
-    "focus": "Focus tip: Phone away, 1 book, 25 minutes. You can do it!",
-    "math": "Math tip: Practice 1 problem daily. Math is a muscle.",
-    "english": "English tip: Read 1 page daily. Your words will grow.",
-    "teacher": "Teacher tip: Respect your teacher, they are your shortcut to success!",
-    "motivation": "You can do it! Small steps every day = big result.",
-    "bye": "Bye! Go and shine in school"
-}
-
-if mode == "💛 Friend":
-    brain = friend
-    quick = ["hi", "joke", "sad", "prayer", "motivation", "food"]
-elif mode == "💼 Business":
-    brain = business
-    quick = ["money", "business idea", "customer", "price", "advert", "sell"]
-else:
-    brain = school
-    quick = ["exam", "homework", "study", "focus", "math", "motivation"]
-
-st.write("Tap one 👇")
-cols = st.columns(3)
-for i, q in enumerate(quick):
-    if cols[i % 3].button(q.title(), key=q+mode):
-        show_name = f" {name}" if name else ""
-        reply = f"Hi{show_name}! {brain[q]}"
-        st.write(f"You: {q}")
-        st.write(f"LibraBot: {reply}")
-        speak(reply)
-
-st.write("---")
-user = st.text_input("Or type here:")
-
-if st.button("Send"):
-    msg = user.lower().strip()
-    show_name = f" {name}" if name else ""
-    found = False
-    for word in brain:
-        if word in msg:
-            reply = f"Hi{show_name}! {brain[word]}"
-            st.write(f"LibraBot: {reply}")
-            speak(reply)
-            found = True
-            break
-    if not found:
-        st.write(f"LibraBot: I don't know '{user}' yet in {mode} mode. Try tapping a button above!")
+    "school": "School tip:
