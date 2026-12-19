@@ -38,7 +38,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Love & Family"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -61,6 +61,14 @@ friend = {
     "anxiety": "Anxiety tip: Breathe in slowly, hold, breathe out slowly. You are safe.",
     "fear": "Fear tip: Name your fear. Talk about it. Fear becomes smaller when shared.",
     "bored": "Bored? Try music, a walk, or call a friend. Do something new today.",
+    "worry": "Worry tip: Write your worries down. Most worries never happen.",
+    "worried": "Do not worry too much. One day at a time. You will be okay.",
+    "peace": "Peace tip: Quiet your mind. Breathe slowly. Peace is inside you.",
+    "hope": "Hope tip: Never lose hope. Tomorrow can be better.",
+    "courage": "Courage means trying even when you are afraid. You have it!",
+    "patience": "Patience tip: Good things take time. Be patient with yourself.",
+    "kindness": "Kindness is powerful. Be kind today, even in small ways.",
+    "smile": "Smile! Your smile can change someone's day.",
     "joke": "Why did Python not go to parties? Too many indentations",
     "fun": "Fun idea: Dance to your best song, or call a friend and laugh.",
     "funny": "You are funny! Keep smiling, you make people happy.",
@@ -115,6 +123,11 @@ friend = {
     "game": "Game idea: Play a fun game, but remember to rest your eyes.",
     "phone": "Phone tip: Rest your eyes. Look away every 20 minutes.",
     "internet": "Internet tip: Use the internet to learn, not just to scroll.",
+    "travel": "Travel tip: Travel teaches you new things. Save small for a trip.",
+    "holiday": "Holiday tip: Rest, enjoy family, and do what makes you happy.",
+    "birthday": "Happy Birthday! May this year bring you joy and blessings!",
+    "christmas": "Merry Christmas! Joy, love and peace to you and your family.",
+    "new year": "Happy New Year! New year, new blessings, new strength!",
     "bye": "Bye! Come back when you need me",
     "thank": "You are welcome! I am always here for you.",
     "thanks": "You are welcome! I am happy to help.",
@@ -164,6 +177,11 @@ business = {
     "social media": "Social media tip: Post daily, reply to comments, be kind.",
     "instagram": "Instagram tip: Post clear photos and use simple words.",
     "whatsapp": "WhatsApp tip: Use WhatsApp status to show your products daily.",
+    "market": "Market tip: Go where your customers are. Know what they need.",
+    "competition": "Competition tip: Do not copy. Do it better and be kind.",
+    "delivery": "Delivery tip: Deliver on time. Customers trust you more.",
+    "discount": "Discount tip: Small discount brings new customers, but do not do it too much.",
+    "receipt": "Receipt tip: Always give receipt. It builds trust.",
     "bye": "Bye! Go and make that money."
 }
 
@@ -193,7 +211,49 @@ school = {
     "tired": "Study tip: Rest your brain. Take a short break.",
     "read": "Reading tip: Read 10 minutes daily. Your words will grow.",
     "write": "Writing tip: Write a little every day. Practice makes it easy.",
+    "notes": "Notes tip: Write notes in your own words. It helps you remember.",
+    "revision": "Revision tip: Revise same day. Do not wait till exam week.",
+    "timetable": "Timetable tip: Make a simple timetable and follow it daily.",
+    "library": "Library tip: Library is quiet and good for focus. Use it.",
+    "assignment": "Assignment tip: Start early. Do small parts daily.",
     "bye": "Bye! Go and shine in school"
+}
+
+love_family = {
+    "hi": "Hi! Welcome to Love & Family Mode.",
+    "hello": "Hello! Love is in the air. How is your family?",
+    "love": "Love is patience, kindness, and respect. Give it daily.",
+    "crush": "Crush tip: Be yourself, be kind, and smile. That is the best way.",
+    "like someone": "If you like someone, be kind and be honest. Friendship first.",
+    "boyfriend": "Boyfriend tip: Respect her, listen to her, and be honest.",
+    "girlfriend": "Girlfriend tip: Respect him, listen to him, and be honest.",
+    "relationship": "Relationship tip: Talk, listen, forgive, and respect each other.",
+    "dating": "Dating tip: Take it slow. Know the person well.",
+    "marriage": "Marriage is love plus patience plus teamwork every day.",
+    "wedding": "Wedding tip: Love is the base. Plan with peace, not pressure.",
+    "husband": "Husband tip: Love your wife, listen to her, and help at home.",
+    "wife": "Wife tip: Love your husband, respect him, and talk with love.",
+    "breakup": "Breakup hurts. Give yourself time. Cry if you need to. You will heal.",
+    "heartbreak": "Heartbreak is hard. Talk to a friend you trust. Time heals.",
+    "jealous": "Jealous tip: Talk about it calmly. Trust is built with honesty.",
+    "trust": "Trust is built small small. Be honest and keep your promises.",
+    "forgive": "Forgiveness tip: Forgiving frees your heart. It does not mean forget.",
+    "family": "Family is a gift. Call them, forgive, and love them.",
+    "mother": "Mother is love. Call your mum today. Tell her thank you.",
+    "mum": "Mum loves you more than you know. Make her smile today.",
+    "father": "Father works hard for family. Respect him and pray for him.",
+    "dad": "Dad is a hero. Thank him today.",
+    "sister": "Sister is your first best friend. Be kind to her.",
+    "brother": "Brother is your protector. Support each other.",
+    "baby": "Baby is a blessing. Love, protect, and keep baby safe.",
+    "child": "Child tip: Teach children with love, not fear.",
+    "kids": "Kids need love, time, and patience. Play with them.",
+    "home": "Home tip: Make home a place of peace and love.",
+    "fight": "Fight tip: Do not shout. Talk calmly. Listen first.",
+    "apologize": "Sorry is powerful. Say sorry and mean it.",
+    "sorry": "It is okay. Saying sorry is a sign of strength.",
+    "happy family": "Happy family tip: Eat together, talk together, pray together.",
+    "bye": "Bye! Go and love your family well."
 }
 
 if mode == "Friend":
@@ -202,9 +262,12 @@ if mode == "Friend":
 elif mode == "Business":
     brain = business
     quick = ["money", "business idea", "customer", "price", "advert", "sell"]
-else:
+elif mode == "School":
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
+else:
+    brain = love_family
+    quick = ["love", "family", "relationship", "mother", "trust", "forgive"]
 
 st.write("Tap one below")
 cols = st.columns(3)
@@ -222,7 +285,7 @@ if st.button("Send"):
     msg = user.lower().strip()
     show_name = " " + name if name else ""
     found = False
-    for word in brain:
+    for word in sorted(brain, key=len, reverse=True):
         if word in msg:
             reply = "Hi" + show_name + "! " + brain[word]
             st.session_state.history.append((user, reply))
