@@ -38,7 +38,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Love & Family","Health"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health","Love & Family"])
 name = st.text_input("Your name?")
 
 friend = {
