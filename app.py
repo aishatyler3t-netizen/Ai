@@ -38,7 +38,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -161,6 +161,28 @@ health = {
     "bye": "Bye! Take care of your health."
 }
 
+love_family = {
+    "hi": "Hi! Welcome to Love & Family. Who do you love today?",
+    "hello": "Hello! Family is a gift. How is your family?",
+    "love": "Love is patience plus kindness. Give it freely!",
+    "family": "Family is a gift. Call your family today. Say thank you to them.",
+    "mother": "Mothers are special. Call your mum today and say thank you.",
+    "father": "Fathers work hard. Respect your dad and pray for him.",
+    "sister": "Sister is your first friend. Be kind to her.",
+    "brother": "Brother is your protector. Support each other.",
+    "relationship": "Relationship tip: Talk, listen, and be honest. Respect is key.",
+    "boyfriend": "In a relationship, respect and honesty are very important.",
+    "girlfriend": "In a relationship, respect and honesty are very important.",
+    "marriage": "Marriage is love plus patience plus teamwork.",
+    "forgive": "Forgive tip: Forgiving does not mean forgetting. It means you choose peace.",
+    "trust": "Trust is built small every day. Be honest and keep your promises.",
+    "fight": "Fight tip: Don't shout. Calm down, listen, then talk softly.",
+    "miss": "Missing someone is love. Call them today and tell them you miss them.",
+    "baby": "Baby is a blessing. Love and protect them.",
+    "child": "Children need love, time, and patience. Play with them today.",
+    "bye": "Bye! Give your family a hug today."
+}
+
 if mode == "Friend":
     brain = friend
     quick = ["hi", "joke", "sad", "prayer", "motivation", "family"]
@@ -170,6 +192,9 @@ elif mode == "Business":
 elif mode == "Health":
     brain = health
     quick = ["sickness", "headache", "sleep", "water", "food", "exercise"]
+elif mode == "Love & Family":
+    brain = love_family
+    quick = ["love", "family", "mother", "father", "relationship", "forgive"]
 else:
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
