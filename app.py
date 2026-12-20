@@ -38,7 +38,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -183,6 +183,28 @@ love_family = {
     "bye": "Bye! Give your family a hug today."
 }
 
+money_life = {
+    "hi": "Hi! Welcome to Money & Daily Life. How can I help you save today?",
+    "hello": "Hello! Let's make today a good money day.",
+    "money": "Money tip: Save 10 percent first, then spend the rest.",
+    "save": "Save tip: Save small every day. Even 500 naira daily becomes big money.",
+    "saving": "Saving tip: Keep your savings where you cannot touch it easily.",
+    "budget": "Budget tip: Write what comes in, write what goes out. Then you control money.",
+    "spend": "Spend tip: Ask yourself: Do I need it or do I just want it?",
+    "debt": "Debt tip: Pay small small. Don't borrow to pay another borrow.",
+    "bank": "Bank tip: Keep your money in bank, not under pillow. It is safer.",
+    "daily": "Daily life tip: Wake up early, drink water, plan your day.",
+    "clean": "Clean tip: Clean your room every morning. Clean space, clear mind.",
+    "cook": "Cook tip: Cooking at home saves money and is healthier.",
+    "market": "Market tip: Write a list before you go to market. Don't buy what you don't need.",
+    "transport": "Transport tip: Walk short distance, save transport money.",
+    "light": "Light tip: Turn off light when you are not using it. Save money.",
+    "phone": "Phone tip: Don't buy data you don't need. Use WiFi when you can.",
+    "work": "Work tip: Do your best. Be on time and be kind.",
+    "job": "Job tip: Be on time, work hard, and be honest.",
+    "bye": "Bye! Save small today, smile big tomorrow."
+}
+
 if mode == "Friend":
     brain = friend
     quick = ["hi", "joke", "sad", "prayer", "motivation", "family"]
@@ -195,6 +217,9 @@ elif mode == "Health":
 elif mode == "Love & Family":
     brain = love_family
     quick = ["love", "family", "mother", "father", "relationship", "forgive"]
+elif mode == "Money & Daily Life":
+    brain = money_life
+    quick = ["money", "save", "budget", "spend", "market", "cook"]
 else:
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
