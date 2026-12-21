@@ -1,5 +1,6 @@
 import streamlit as st
 import datetime
+import random
 from gtts import gTTS
 from io import BytesIO
 
@@ -38,7 +39,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life", "Prayer & Motivation"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life", "Prayer & Motivation", "Fun & Games"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -227,6 +228,25 @@ prayer_motivation = {
     "bye": "Bye! God bless you. Keep praying and keep going."
 }
 
+fun_games = {
+    "hi": "Hi! Welcome to Fun & Games! Ready to laugh and play?",
+    "hello": "Hello! Let's have fun today!",
+    "joke": "Why did the scarecrow win an award? Because he was outstanding in his field!",
+    "funny": "Why don't skeletons fight each other? They don't have the guts!",
+    "fun": "Fun idea: Dance to your best song, or call a friend and laugh.",
+    "laugh": "Laugh tip: Laughing is medicine. Watch a funny video today!",
+    "game": "Game idea: Play hide and seek, ludo, or guessing game with friends!",
+    "play": "Play tip: Play a game, but remember to rest your eyes.",
+    "music": "Music is medicine. Listen to a song that makes you happy and dance!",
+    "dance": "Dance time! Put on your best song and dance like nobody is watching!",
+    "movie": "Movie idea: Watch a happy funny movie with family tonight.",
+    "riddle": "Riddle: What has keys but cannot open a door? A piano! Got it?",
+    "guess": "Guess game: I am thinking of a number 1 to 10. Guess it! The answer is always 7 today!",
+    "bored": "Bored? Try this: Draw something, sing a song, call a friend, or learn a new dance!",
+    "happy": "Yes! Your smile is medicine. Share it!",
+    "bye": "Bye! Keep smiling and keep playing!"
+}
+
 if mode == "Friend":
     brain = friend
     quick = ["hi", "joke", "sad", "prayer", "motivation", "family"]
@@ -245,6 +265,9 @@ elif mode == "Money & Daily Life":
 elif mode == "Prayer & Motivation":
     brain = prayer_motivation
     quick = ["prayer", "god", "faith", "hope", "motivation", "dream"]
+elif mode == "Fun & Games":
+    brain = fun_games
+    quick = ["joke", "funny", "riddle", "game", "dance", "bored"]
 else:
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
