@@ -38,7 +38,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life", "Prayer & Motivation"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -205,6 +205,28 @@ money_life = {
     "bye": "Bye! Save small today, smile big tomorrow."
 }
 
+prayer_motivation = {
+    "hi": "Hi! Welcome to Prayer & Motivation. God is with you today.",
+    "hello": "Hello! Let's pray and get motivated together.",
+    "prayer": "Prayer is talking to God. He always listens. Talk to Him today.",
+    "pray": "Pray tip: Pray in the morning, pray at night. Thank God for today.",
+    "god": "God loves you. Keep faith, keep praying. Your time is coming.",
+    "bible": "Bible tip: Read one verse daily. It gives peace and strength.",
+    "faith": "Faith tip: Even when you cannot see it, believe it is working.",
+    "hope": "Hope tip: Don't lose hope. Tomorrow can be better than today.",
+    "motivation": "Motivation: Start small. 1 percent better daily is great!",
+    "motivate": "You can do it! Small steps every day = Big result!",
+    "sad": "When you are sad, pray. God is close to the broken hearted.",
+    "fear": "Fear tip: Don't be afraid. God is with you. Breathe and pray.",
+    "worry": "Worry tip: Give your worries to God. Pray and rest.",
+    "stress": "Stress tip: Pray, drink water, take a walk, breathe slowly.",
+    "give up": "Don't give up. Your breakthrough is near! Keep going!",
+    "tired": "When you are tired, rest in God. He will renew your strength.",
+    "success": "Success comes from faith plus work plus consistency.",
+    "dream": "Dream tip: Dream big, pray hard, work daily. Your dream is valid.",
+    "bye": "Bye! God bless you. Keep praying and keep going."
+}
+
 if mode == "Friend":
     brain = friend
     quick = ["hi", "joke", "sad", "prayer", "motivation", "family"]
@@ -220,6 +242,9 @@ elif mode == "Love & Family":
 elif mode == "Money & Daily Life":
     brain = money_life
     quick = ["money", "save", "budget", "spend", "market", "cook"]
+elif mode == "Prayer & Motivation":
+    brain = prayer_motivation
+    quick = ["prayer", "god", "faith", "hope", "motivation", "dream"]
 else:
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
