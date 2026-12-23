@@ -39,7 +39,7 @@ st.success("Daily Quote: " + today_quote)
 if st.button("Hear Daily Quote"):
     speak(today_quote)
 
-mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life", "Prayer & Motivation", "Fun & Games", "Food & Home"])
+mode = st.selectbox("Choose your mode:", ["Friend", "Business", "School", "Health", "Love & Family", "Money & Daily Life", "Prayer & Motivation", "Fun & Games", "Food & Home", "Help & Safety"])
 name = st.text_input("Your name?")
 
 friend = {
@@ -269,6 +269,27 @@ food_home = {
     "bye": "Bye! Eat well, drink water, and keep your home clean!"
 }
 
+help_safety = {
+    "hi": "Hi! Welcome to Help & Safety. You are safe here. How can I help you?",
+    "hello": "Hello! I am here to help you stay safe. What do you need?",
+    "unsafe": "If you feel unsafe: Go to a safe place now, tell someone you trust, call for help. You are not alone.",
+    "scam": "Scam warning: Stop! Don't send money. Don't share your OTP or bank code. Block the person. Tell someone you trust.",
+    "lost phone": "Lost phone: Borrow a phone, call your number. Tell your bank to block your account. Go to police if you need to. Don't panic.",
+    "emergency": "Emergency numbers in Nigeria: Police 112 or 199, Ambulance 112, Fire Service 112. Save these numbers!",
+    "online": "Safe online: Never share your password or OTP. Don't click strange links. Don't send money to strangers. If it looks too good, it's scam!",
+    "password": "Password tip: Use a strong password, don't share it with anyone, change it if someone knows it.",
+    "otp": "OTP warning: Never share your OTP with anyone, even if they say they are from the bank. Bank will never ask for OTP.",
+    "bank": "Bank safety: Go to the bank yourself, don't give your card to strangers, cover your PIN when you type it.",
+    "stranger": "Stranger tip: Don't follow strangers, don't enter a stranger's car, tell someone where you are going.",
+    "night": "Night safety: Don't walk alone at night in dark places. Stay with people you trust. Keep your phone charged.",
+    "fire": "Fire safety: If there is fire, go outside fast, don't go back inside, call 112 for Fire Service.",
+    "accident": "Accident: Stay calm, call 112 for help, don't move someone who is badly hurt unless they are in danger.",
+    "bully": "Bully: Tell someone you trust - teacher, parent, or friend. You did nothing wrong. Don't fight back alone.",
+    "help": "I am here to help. Tell me what happened, and I will guide you. You are not alone.",
+    "police": "Police number in Nigeria is 112 or 199. Call them if you are in danger.",
+    "bye": "Bye! Stay safe, stay smart. I am always here if you need help."
+}
+
 if mode == "Friend":
     brain = friend
     quick = ["hi", "joke", "sad", "prayer", "motivation", "family"]
@@ -293,6 +314,9 @@ elif mode == "Fun & Games":
 elif mode == "Food & Home":
     brain = food_home
     quick = ["cook", "jollof", "soup", "breakfast", "clean", "gas"]
+elif mode == "Help & Safety":
+    brain = help_safety
+    quick = ["unsafe", "scam", "emergency", "online", "otp", "help"]
 else:
     brain = school
     quick = ["exam", "homework", "study", "focus", "math", "motivation"]
@@ -320,16 +344,4 @@ if st.button("Send"):
             found = True
             break
     if not found:
-        reply = "I hear you. Tell me more about " + user + ". I am here to listen."
-        st.session_state.history.append((user, reply))
-
-st.write("---")
-st.write("Your Chat:")
-for you_msg, bot_reply in st.session_state.history:
-    st.write("You: " + you_msg)
-    st.write("LibraBot: " + bot_reply)
-    st.write("")
-
-if st.button("Clear Chat"):
-    st.session_state.history = []
-    st.rerun()
+        reply = "I hear you. Tell me more about " + user + ". I am here t
