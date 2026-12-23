@@ -344,4 +344,4 @@ if st.button("Send"):
             found = True
             break
     if not found:
-        reply = "I hear you. Tell me more about " + user + ". I am here t
+        reply = "I hear you. Tell me more about " + user + ". I am here to listen."
