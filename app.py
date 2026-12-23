@@ -4,7 +4,7 @@ st.set_page_config(page_title="LibraBot", page_icon="🤖")
 st.title("🤖 LibraBot")
 st.write("Your friend, your helper, your LibraBot! Ask me anything!")
 
-branch = st.sidebar.selectbox("Choose a Branch", [
+branch = st.selectbox("Choose a Branch", [
     "👋 Friend",
     "💼 Business",
     "📚 School",
